@@ -1,10 +1,30 @@
 #!/bin/sh
 set -eu
 
-outdir="${1:-/tmp/taf-metabat2-smoke}"
+mode="${1:-all}"
+case "$mode" in
+    all|buildtime)
+        outdir="${2:-/tmp/taf-metabat2-smoke}"
+        ;;
+    *)
+        outdir="$mode"
+        mode="all"
+        ;;
+esac
+
 testdata="${METABAT2_TESTDATA:-/opt/metabat2/share/testdata}"
 
 rm -rf "$outdir"
+mkdir -p "$outdir"
+
+if [ "$mode" = "buildtime" ]; then
+    merge_abundances.py "$outdir/merged_depth.txt" "$testdata/contigs_depth.txt"
+    test -s "$outdir/merged_depth.txt"
+    grep -F "contigName" "$outdir/merged_depth.txt" >/dev/null
+    echo "metabat2 buildtime smoke ok"
+    exit 0
+fi
+
 mkdir -p "$outdir/direct" "$outdir/runmetabat"
 
 assembly="$testdata/contigs.fa"

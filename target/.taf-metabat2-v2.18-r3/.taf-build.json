@@ -1,0 +1,6 @@
+{
+  "artifact": "taf-metabat2-v2.18-r3",
+  "schema": "taffish.build/v1",
+  "source_sha256": "3b25d548962ffc77700b6539ed99b13b0ebd146ce9af19cd2dc8af69226ace34",
+  "wrapper_sha256": "914bfe77d4b7c2c65bec432ad85ffc1ae021733fb8b08a8f54c6d3640881f698"
+}

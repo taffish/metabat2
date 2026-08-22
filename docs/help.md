@@ -1,13 +1,13 @@
-taf-metabat2 2.18-r2
+taf-metabat2 2.18-r3
 
 TAFFISH tool app for MetaBAT2, a metagenome binning toolkit for
 assembly FASTA files and optional BAM-derived coverage depth tables.
 The default upstream command is metabat2.
 
 Version notes:
-  TAFFISH package version: 2.18-r2
-  Exact upstream source label: 2.18-23-gc869c52
-  Runtime banner reported by MetaBAT binaries: 2.17.89-gc869c52
+  TAFFISH package version: 2.18-r3
+  Exact upstream source label: 2.18-25-g8eb9602
+  Runtime banner reported by MetaBAT binaries: 2.17.91-g8eb9602
   The runtime banner mismatch comes from upstream MetaBAT version metadata.
 
 Usage:
@@ -50,11 +50,13 @@ Common commands:
 
 Command mode:
   The first non-option argument is treated as a command inside the same app
-  environment. Use:
+  environment. Examples:
     taf-metabat2 metabat2 ...
-    taf-metabat2 runMetaBat.sh ...
     taf-metabat2 jgi_summarize_bam_contig_depths ...
   Use -- mainly for option-leading arguments to the default metabat2 command.
+  For a spaced path, pass literal single quotes inside the shell argument:
+    taf-metabat2 metabat2 --inFile "'assembly input.fa'" ...
+  Ordinary outer shell quoting alone is insufficient for a spaced path.
 
 Packaged commands:
   metabat2, metabat, metabat1, runMetaBat.sh,

@@ -8,28 +8,38 @@ coverage information.
 
 - name: `metabat2`
 - command: `taf-metabat2`
-- version: `2.18-r2`
+- version: `2.18-r3`
 - kind: `tool`
-- image: `ghcr.io/taffish/metabat2:2.18-r2`
+- image: `ghcr.io/taffish/metabat2:2.18-r3`
 - upstream project: MetaBAT
-- upstream source: Bitbucket commit `c869c524d0f131d60a03be64bd26b89738160652`
-- upstream distribution label: `2.18-23-gc869c52`
-- runtime banner: `2.17.89-gc869c52`
+- upstream source: Bitbucket commit `8eb96023ef627d1955c05e3aca348c84b8757914`
+- upstream distribution label: `2.18-25-g8eb9602`
+- runtime banner: `2.17.91-g8eb9602`
 - default upstream command: `metabat2`
 - app license: Apache-2.0
 - upstream license: BSD-3-Clause-LBNL
 
 ## Version Notes
 
-The TAFFISH package version intentionally stays simple: `2.18-r2`.
+The TAFFISH package version intentionally stays simple: `2.18-r3`.
 
-MetaBAT's current official Docker and Bioconda distributions are based on a
-post-`v2.18` commit and label that build as `2.18-23-gc869c52`. The upstream
-runtime banner is generated from MetaBAT's internal `VERSION` file and reports
-`2.17.89-gc869c52`. This mismatch is upstream metadata, not a TAFFISH wrapper
-version mismatch. The exact upstream source commit and runtime banner are
-recorded in `taffish.toml`, image provenance files, README, help, release notes,
-and smoke tests.
+MetaBAT's current official Docker distribution is based on a post-`v2.18`
+commit and labels that build as `2.18-25-g8eb9602`. MetaBAT still keeps `2.17`
+in its internal `VERSION` file. This TAFFISH source build records the
+reproducible runtime banner `2.17.91-g8eb9602`, representing the exact commit at
+91 commits after `v2.17`; it avoids the official Docker build's dirty and
+timestamp-dependent banner. This version mismatch originates in upstream
+metadata, not in the TAFFISH wrapper. The exact source commit and runtime banner
+are recorded in `taffish.toml`, image provenance files, README, help, release
+notes, and smoke tests.
+
+The two upstream commits after the prior TAFFISH source snapshot update only
+MetaBAT's README with current issue-tracker and wiki locations; compiled source,
+CMake files, scripts, and tests are unchanged. The official Docker tag is
+published for `linux/amd64`; TAFFISH builds the checksum-pinned source for both
+native `linux/amd64` and `linux/arm64` and removes upstream host-specific CPU
+tuning. Bioconda still provides the older `2.18_23_gc869c52` build, so it is not
+used as a source for this release.
 
 The image is built from the checksum-pinned Bitbucket source zip rather than
 from the official Docker image. The upstream CMake file adds `-mtune=native` for
@@ -48,7 +58,7 @@ taf install metabat2
 Install the exact release:
 
 ```sh
-taf install metabat2 2.18-r2
+taf install metabat2 2.18-r3
 ```
 
 For local testing before public publication:
@@ -123,6 +133,21 @@ taf-metabat2 jgi_summarize_bam_contig_depths ...
 
 For upstream helpers, prefer `taf-metabat2 helper-command ...`. Use `--` mainly
 for option-leading arguments to the default `metabat2` command.
+
+Current TAFFISH automatic command mode reconstructs the container command as a
+shell command line. Prefer paths without whitespace. If a path contains spaces,
+pass literal single quotes as part of that argument so it remains one path:
+
+```sh
+taf-metabat2 metabat2 \
+  --inFile "'data/assembly input.fa'" \
+  --abdFile "'data/depth input.txt'" \
+  --outFile "'results/binned output/bin'"
+```
+
+The inner single quotes are intentional. This exact form passed a real
+depth-generation and binning regression through the generated wrapper; ordinary
+shell quoting without the embedded quotes is insufficient.
 
 ## Inputs And Outputs
 

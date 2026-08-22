@@ -1,8 +1,8 @@
 ARG METABAT2_VERSION=2.18
-ARG METABAT2_UPSTREAM_VERSION=2.18-23-gc869c52
-ARG METABAT2_RUNTIME_VERSION=2.17.89-gc869c52
-ARG METABAT2_SOURCE_COMMIT=c869c524d0f131d60a03be64bd26b89738160652
-ARG METABAT2_SOURCE_SHA256=ab4a4df1a4af3ce315317318a53b242e4f91d03e9ffe356279a69dd5df4d7e3c
+ARG METABAT2_UPSTREAM_VERSION=2.18-25-g8eb9602
+ARG METABAT2_RUNTIME_VERSION=2.17.91-g8eb9602
+ARG METABAT2_SOURCE_COMMIT=8eb96023ef627d1955c05e3aca348c84b8757914
+ARG METABAT2_SOURCE_SHA256=6108826149c8e8c84baaf741eef23b62a7fd5057338b49a5fc93b2a633639016
 ARG DEBIAN_MIRROR=http://deb.debian.org/debian
 ARG DEBIAN_SECURITY_MIRROR=http://deb.debian.org/debian-security
 
@@ -145,7 +145,7 @@ COPY docker/metabat2_smoke.sh /opt/metabat2/share/testdata/metabat2_smoke.sh
 
 RUN set -eux; \
     chmod 0755 /opt/metabat2/share/testdata/metabat2_smoke.sh; \
-    PATH="/opt/metabat2/bin:${PATH}" /opt/metabat2/share/testdata/metabat2_smoke.sh /tmp/taf-metabat2-build-smoke; \
+    PATH="/opt/metabat2/bin:${PATH}" /opt/metabat2/share/testdata/metabat2_smoke.sh buildtime /tmp/taf-metabat2-build-smoke; \
     rm -rf /tmp/taf-metabat2-build-smoke
 
 FROM debian:12-slim
@@ -215,7 +215,7 @@ RUN set -eux; \
       ldd "$(command -v "$x")" > "/tmp/${x}.ldd"; \
       ! grep -F "not found" "/tmp/${x}.ldd" >/dev/null; \
     done; \
-    /opt/metabat2/share/testdata/metabat2_smoke.sh /tmp/taf-metabat2-runtime-smoke; \
+    /opt/metabat2/share/testdata/metabat2_smoke.sh buildtime /tmp/taf-metabat2-runtime-smoke; \
     rm -rf /tmp/taf-metabat2-runtime-smoke
 
 WORKDIR /root
