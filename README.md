@@ -8,6 +8,16 @@ MetaBAT 2 groups assembled metagenomic contigs into genome bins, optionally usin
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**MetaBAT2** uses upstream source `2.18-25-g8eb9602`. The binaries report `2.17.91-g8eb9602` because of upstream version metadata. Select a program after the TAFFISH launcher.
+
+- **Binning** includes `metabat2`, its `metabat` entry point, the older `metabat1` and the convenience script `runMetaBat.sh`.
+- **Depth and overlap summaries** include `jgi_summarize_bam_contig_depths`, `contigOverlaps`, `aggregateBinDepths.pl` and `aggregateContigOverlapsByBin.pl`.
+- **File preparation** includes `merge_abundances.py` and `filter_sam_by_min_len.py`.
+
+Read alignment is separate. No reference database is required.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
