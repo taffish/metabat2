@@ -8,7 +8,7 @@ MetaBAT is developed by the [MetaBAT project](https://bitbucket.org/berkeleylab/
 
 **TAFFISH Tool** · `metabat2` · `2.18-r3`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/metabat2/2.18-r3/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/metabat2/2.18-r3/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/metabat2) and [GHCR](https://github.com/taffish/metabat2/pkgs/container/metabat2).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
