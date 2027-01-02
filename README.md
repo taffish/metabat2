@@ -2,9 +2,14 @@
 
 MetaBAT 2 groups assembled metagenomic contigs into genome bins, optionally using read coverage data.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+MetaBAT is developed by the [MetaBAT project](https://bitbucket.org/berkeleylab/metabat). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `metabat2` · `2.18-r3` · [Upstream](https://bitbucket.org/berkeleylab/metabat) · [TAFFISH Hub](https://taffish.github.io/en/apps/metabat2/2.18-r3/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `metabat2` · `2.18-r3`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/metabat2/2.18-r3/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/metabat2) and [GHCR](https://github.com/taffish/metabat2/pkgs/container/metabat2).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
